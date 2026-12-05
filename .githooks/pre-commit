@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+staged_notes=$(git diff --cached --name-only --diff-filter=ACM -- notes/)
+[ -z "$staged_notes" ] && exit 0
+
+printf '%s\n' "$staged_notes" | while IFS= read -r file; do
+    case "$file" in
+        notes/*.md) ;;
+        *) continue ;;
+    esac
+
+    [ -f "$file" ] || continue
+
+    if ! grep -Eq '^#[[:space:]]+[^[:space:]]' "$file"; then
+        printf 'Commit blocked: %s needs a non-empty Markdown title (for example, "# Git Basics").\n' "$file" >&2
+        exit 1
+    fi
+done
