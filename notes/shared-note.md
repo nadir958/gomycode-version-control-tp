@@ -1,5 +1,5 @@
 # Working Together with Git
 
-The team writes one focused Markdown note per topic so collaborators can review changes independently.
+Alice recommends keeping notes small and focused so each change is easy to review.
 
 Use one branch per contributor, commit related changes, and merge after review.
